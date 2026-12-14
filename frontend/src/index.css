@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --lf-espresso: #30211B;
+    --lf-coffee: #75533C;
+    --lf-cream: #F5EFE6;
+    --lf-gold: #C2A477;
+    --lf-beige: #E7D8C5;
+    --lf-white: #FFFFFF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    background-color: var(--lf-cream);
+    color: var(--lf-espresso);
+  }
+
+  body {
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--lf-gold);
+    outline-offset: 3px;
+  }
+
+  input, select, textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  /* Prevent background page scroll when native modal dialogs are open */
+  dialog:modal {
+    overscroll-behavior: contain;
+    max-inline-size: min(92dvw, 52rem);
+    max-block-size: 90dvh;
+    border: 1px solid rgba(194, 164, 119, 0.35);
+    padding: 0;
+    background: var(--lf-cream);
+    color: var(--lf-espresso);
+  }
+
+  dialog::backdrop {
+    background: rgba(48, 33, 27, 0.72);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Visually hidden accessibility utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Non-intrusive form error cue after interaction */
+.lf-input:user-invalid {
+  border-color: #9e2a2b;
+}
+
+/* Subtle luxury hairline & hover zoom utilities */
+.lf-hairline {
+  border-color: rgba(194, 164, 119, 0.35);
+}
+
+.lf-card-image {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .lf-card-image {
+    transform: scale(1.05);
+  }
+
+  @keyframes lfFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .lf-animate-in {
+    animation: lfFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Fluid editorial display type */
+.lf-hero-title {
+  font-size: clamp(2.5rem, 1.5rem + 4.2vw, 5.25rem);
+  line-height: 1.04;
+}
+
+.lf-section-title {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.35rem);
+  line-height: 1.12;
+}
