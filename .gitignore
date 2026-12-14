@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Environment Variables
+.env
+frontend/.env
+backend/.env
+*.env.local
+
+# Production Builds
+frontend/dist/
+dist/
+build/
+
+# Uploaded Media (keep directory structure, ignore user uploads)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs & OS Files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
