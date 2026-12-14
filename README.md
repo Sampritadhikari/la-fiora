@@ -177,6 +177,18 @@ Address, phone number, email, opening hours, WhatsApp link, and social handles c
 
 ## Deployment Instructions
 
+### Option A: All-in-One on Vercel (Vercel Services — Beta)
+
+The root [`vercel.json`](vercel.json) configures **Vercel Services** to deploy both `frontend` (React + Vite) and `backend` (Express) together under a single URL (`/api/*` and `/uploads/*` routed to `backend`, all other routes to `frontend`):
+
+1. **Database:** Add **MongoDB Atlas** via Vercel Marketplace (`vercel integration add mongodb-atlas`, which sets `MONGODB_URI`) or supply your Atlas connection string as `MONGO_URI`.
+2. **Import Repo at Root (`.`):** Link the GitHub repository on Vercel with the root directory left empty (`.`).
+3. **Environment Variables:** Configure `MONGO_URI` (or `MONGODB_URI`), `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `ADMIN_SEED_EMAIL`, and `ADMIN_SEED_PASSWORD`.
+
+> **Note:** On serverless runtimes, image uploads written to `/tmp` are ephemeral across cold starts; for persistent custom uploads in production, configure remote image URLs or object storage.
+
+### Option B: Separate Backend (Render) + Frontend (Vercel)
+
 1. **Database:** Provision a free MongoDB Atlas cluster and obtain its `MONGO_URI`.
 2. **Backend (Render via included `render.yaml`):**
    - Click **New → Blueprint** on [Render](https://render.com) and select this GitHub repository (`render.yaml` is already configured with `rootDir: backend`).

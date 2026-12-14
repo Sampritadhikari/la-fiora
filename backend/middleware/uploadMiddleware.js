@@ -2,9 +2,21 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 
-const uploadDir = path.join(__dirname, '..', 'uploads');
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const uploadDir = isServerless
+  ? path.join('/tmp', 'la-fiora-uploads')
+  : path.join(__dirname, '..', 'uploads');
+
+const ensureUploadDir = () => {
+  if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+  }
+};
+
+try {
+  ensureUploadDir();
+} catch (error) {
+  console.warn('Deferred upload directory initialization:', error.message);
 }
 
 const allowedMimeTypes = new Set([
@@ -17,7 +29,12 @@ const allowedMimeTypes = new Set([
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
-    cb(null, uploadDir);
+    try {
+      ensureUploadDir();
+      cb(null, uploadDir);
+    } catch (error) {
+      cb(error);
+    }
   },
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
@@ -47,5 +64,7 @@ const upload = multer({
     fileSize: 5 * 1024 * 1024,
   },
 });
+
+upload.uploadDir = uploadDir;
 
 module.exports = upload;
