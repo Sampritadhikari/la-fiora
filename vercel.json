@@ -3,6 +3,10 @@
   "services": {
     "frontend": {
       "root": "frontend",
+      "framework": "vite",
+      "installCommand": "npm install",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist",
       "rewrites": [
         {
           "source": "/(.*)",
@@ -12,7 +16,9 @@
     },
     "backend": {
       "root": "backend",
-      "entrypoint": "server.js"
+      "framework": "express",
+      "entrypoint": "server.js",
+      "installCommand": "npm install"
     }
   },
   "rewrites": [

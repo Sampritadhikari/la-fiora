@@ -194,9 +194,9 @@ The root [`vercel.json`](vercel.json) configures **Vercel Services** to deploy b
    - Click **New → Blueprint** on [Render](https://render.com) and select this GitHub repository (`render.yaml` is already configured with `rootDir: backend`).
    - Set environment variables: `MONGO_URI`, `CLIENT_URL` (your Vercel frontend URL, no trailing slash), and `ADMIN_SEED_PASSWORD`.
    - Copy your deployed Render backend URL (e.g., `https://la-fiora-backend.onrender.com`).
-3. **Frontend (Vercel via included `frontend/vercel.json`):**
+3. **Frontend (Vercel standalone option):**
    - Import this GitHub repository on [Vercel](https://vercel.com) or deploy using `vercel` CLI inside `frontend/`.
-   - Set **Root Directory** to `frontend` (`frontend/vercel.json` handles SPA routing rewrites automatically).
+   - Set **Root Directory** to `frontend` and **Framework Preset** to `Vite` (with `dist` output directory).
    - Configure environment variables:
      - `VITE_API_URL=https://your-backend-domain.onrender.com/api`
      - `VITE_MEDIA_URL=https://your-backend-domain.onrender.com`
